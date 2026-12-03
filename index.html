@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>车道级节日主题版本日历</title>
+<style>
+:root{--ink:#183831;--muted:#526963;--rule:#d7e2dd;--paper:#fffefa;--live:#16765e;--design:#06516d;--push:#ac5622;--fest:#922236;--grid:#e3ebe5;--mono:Consolas,"Microsoft YaHei",monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f1f4ee;font:15px/1.5 "Microsoft YaHei","PingFang SC",Arial,sans-serif}main{max-width:1510px;margin:0 auto;padding:32px clamp(14px,3.3vw,58px) 40px}
+header{background:#173e36;color:#fffdf2;padding:clamp(22px,3vw,44px);border-radius:18px;display:flex;align-items:end;justify-content:space-between;gap:18px;border-bottom:5px solid #acc594}
+h1,h2,p{margin:0}header small{display:block;font:600 15px var(--mono);color:#cbdcbd;letter-spacing:.07em;margin-bottom:9px}h1{font-size:clamp(28px,3vw,47px);line-height:1.15;letter-spacing:-.04em}header p{color:#d6e5da;text-align:right}.toolbar,.monthhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.toolbar{margin:22px 0 15px}.tabs{display:inline-flex;border:1px solid #cbd7cf;background:#fffefa;padding:3px;border-radius:9px}
+button,select{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none}button:focus-visible,select:focus-visible{outline:3px solid #c37629;outline-offset:2px}.tabs button{padding:7px 16px;border-radius:6px}.tabs button[aria-pressed=true]{background:var(--ink);color:white}.keys{display:flex;align-items:center;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:13px}.keys span{white-space:nowrap}.keys i,.plot i{display:inline-block;vertical-align:middle}.keys i{margin-right:6px}.d{width:8px;height:8px;border-radius:1px;background:var(--design)}.p{width:8px;height:8px;background:var(--push);transform:rotate(45deg)}.s{height:7px;width:18px;background:var(--live);border-radius:5px}.f{height:8px;width:8px;border:2px solid var(--fest);border-radius:50%;background:white}
+.sheet{background:var(--paper);border:1px solid var(--rule);border-radius:14px;overflow:hidden}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--muted);font-weight:600;background:#f4f6f0}td,th{padding:11px 12px;border-bottom:1px solid var(--rule)}tr:last-child td{border-bottom:0}td{font:15px var(--mono)}td.version,th:first-child{padding-left:20px}td.version{font:13px "Microsoft YaHei",sans-serif;color:var(--muted)}td.theme{font:bold 16px "Microsoft YaHei",sans-serif}td.window{color:#175944}.missing{font:12px "Microsoft YaHei",sans-serif;color:#795820}th:last-child,td:last-child{width:32%;min-width:240px;padding-left:8px;padding-right:16px}.months,.plot{display:grid;grid-template-columns:repeat(13,1fr)}.months span{text-align:center;font:11px var(--mono)}.chartLabel{font-size:11px;text-align:center;margin-bottom:4px}
+.plot{height:22px;position:relative;align-items:center;background:repeating-linear-gradient(to right,var(--grid) 0 1px,transparent 1px calc(100% / 13));border-right:1px solid var(--grid)}.plot i{position:absolute;top:50%;transform:translate(-50%,-50%)}.plot .p{transform:translate(-50%,-50%) rotate(45deg)}.plot .s{height:10px;transform:translateY(-50%);min-width:3px}.plot .f{width:7px;height:7px}.plot .d,.plot .p{width:6px;height:6px}
+tbody tr:hover{background:#f4f8f0}.notes{margin:16px 3px 0;color:var(--muted);font-size:13px;line-height:1.8}.notes b{color:var(--ink)}.notes p+p{margin-top:3px}.monthhead{padding:20px}.monthhead h2{font-size:22px}.monthhead select,.monthhead button{background:white;border:1px solid var(--rule);border-radius:6px;padding:5px 9px}.monthhead button:disabled{opacity:.32;cursor:default}.monthhead div{display:flex;gap:6px}.week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.week{background:#f1f5ef;font-size:13px;color:var(--muted);text-align:center}.week span{padding:7px}.day{border-top:1px solid var(--rule);border-right:1px solid var(--rule);min-height:92px;padding:6px 7px}.day:nth-child(7n){border-right:none}.day.empty{background:#f7f8f4}.num{font:600 16px var(--mono)}.event{display:block;border-radius:4px;font-size:12px;padding:2px 5px;margin:3px 0 0;line-height:1.45;overflow-wrap:anywhere}.active{color:#165640;background:#d8edda}.design{background:#cef0fb;color:var(--design)}.push{background:#fff0de;color:#85421c}.festival{color:var(--fest);background:#ffdada}.year-break td{border-top:2px solid #91a89b}[hidden]{display:none!important}
+@media(max-width:800px){td,th{padding:9px}.day{padding:4px 2px;min-height:70px}.event{font-size:10px;padding:1px 2px}.keys{gap:9px}header{align-items:start;flex-direction:column}header p{text-align:left}.notes{font-size:12px}}
+@page{size:A4 landscape;margin:8mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:white}main{max-width:none;padding:0}header{padding:13px 20px;border-radius:0;border-bottom-width:3px}header small{font-size:11px;margin-bottom:4px}h1{font-size:29px}header p{font-size:12px}.toolbar{margin:8px 0;justify-content:flex-end}.tabs,#monthview{display:none!important}#overview{display:block!important}.sheet{border-radius:0}.scroll{overflow:visible}.keys{font-size:10px}.notes{font-size:10px;margin-top:8px}.notes p+p{margin-top:0}td,th{padding:6px 8px}td{font-size:13px}td.version{font-size:11px}td.theme{font-size:14px}th{font-size:11px}.plot{height:19px}.months span,.chartLabel{font-size:9px}tr{break-inside:avoid}.sheet{break-inside:avoid}}
+td.version[rowspan="2"]{background:#e8f2e8;color:#184e3c;font-weight:bold;border-left:3px solid #478363}.versionNote{display:block;font-size:.86em;opacity:.83}
+
+#matrix{width:100%;min-width:1020px;table-layout:fixed;border-collapse:separate;border-spacing:0}
+#matrix .rowkey{width:7.7%}
+#matrix th,#matrix td{border:none;border-bottom:1px solid #d7e2dc;border-right:1px solid #c9d8d1;white-space:nowrap;text-align:center;padding:14px 2px;width:auto;min-width:0;color:var(--ink);vertical-align:middle;font:500 clamp(12px,1vw,16px)/1.4 var(--mono)}
+#matrix th:first-child{position:sticky;left:0;z-index:1;background:#f1f5ee;font:600 13px "Microsoft YaHei",sans-serif}
+#matrix thead th,#matrix thead th:first-child{background:#245347;color:#fff;border-color:#4d7569;font:600 14px "Microsoft YaHei",sans-serif}
+#matrix thead th[colspan]{letter-spacing:.01em}
+#matrix .themes td{font:bold clamp(15px,1.3vw,20px)/1.3 "Microsoft YaHei",sans-serif;padding:24px 0 17px}
+#matrix .festdates td{font-weight:700}
+#matrix .periods td,#matrix .periods th{background:#e7f2e7;color:#23563d}
+#matrix .through{font:11px "Microsoft YaHei",sans-serif;color:#587968;display:block;margin:2px 0}
+#matrix .pushdates th{color:#984719}#matrix .designs th{color:var(--design)}#matrix .integrationDates th{color:#513389}#matrix tr:last-child>*{border-bottom:none}
+#matrix thead tr:last-child>*{border-bottom:1px solid #426b5e}
+#matrix tr>*:last-child{border-right:none}
+#matrix tbody tr:hover{background:transparent}
+@media print{header{align-items:center;flex-direction:row;padding:20px 22px}header p{text-align:right}.toolbar{margin:14px 0 0}.notes{font-size:11px;margin-top:17px}.sheet{border-radius:6px}#matrix{min-width:0}#matrix th,#matrix td{font-size:14px;padding:12px 0}#matrix th:first-child{position:static;font-size:12px}#matrix .themes td{font-size:17px;padding:23px 0}#matrix thead th{font-size:13px}#matrix .periods td{padding:10px 0}.tabs{display:none!important}}
+.integration{background:#e6defc;color:#513389}
+#matrix tbody td.mutedTheme,#matrix .mutedTheme .through,#matrix .mutedTheme .missing{background:#eff0ed;color:#68716c}
+#matrix thead .mutedTheme{background:#d9deda;color:#525f59;border-color:#c3cbc5}
+.event.mutedTheme,.entry.mutedTheme .phase{background:#eeefed;color:#68716c;border-color:#a4aca6}
+.entry.mutedTheme{color:#69736b}.annual{margin-top:25px}.annual h2{font-size:23px;margin-bottom:3px}
+.annual>p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:10px;align-items:stretch}
+.card{padding:12px 14px;background:var(--paper);border:1px solid var(--rule);border-radius:9px}
+.card h3{font-size:16px;margin:0 0 7px;border-bottom:1px solid var(--rule);padding-bottom:7px}
+.card h3 button{font-weight:700;padding:0}.card h3 button:hover{text-decoration:underline}
+.entry{display:grid;grid-template-columns:5em minmax(3em,1fr) auto;align-items:center;gap:6px;padding:3px 0;font-size:13px;white-space:nowrap}
+.entry time{font:13px var(--mono)}.phase{font-size:12px;text-align:center;padding:1px 6px;border-radius:4px}.phase,.event{font-family:inherit;font-weight:400;border:0}
+@media print{#annual,#annual[hidden]{zoom:.91;display:block!important;break-before:page;margin:0}#annual h2{font-size:21px}#annual>p{font-size:11px;margin:0 0 6px}
+.cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.card{break-inside:avoid;padding:6px 8px}.card h3{font-size:13px;margin:0 0 2px;padding-bottom:3px}
+.entry{font-size:11px;padding:0;line-height:1.3}.entry time,.phase{font-size:10px}.phase{padding:0 4px}}
+.week .weekend{background:#dde5e9;color:#3e5666;font-weight:600}.day.weekend{background:#edf1f4}.day.weekend .num{color:#536877}
+.dayBadge{display:inline-grid;place-items:center;vertical-align:2px;margin-left:5px;width:16px;height:16px;border-radius:3px;font:600 11px/1 "Microsoft YaHei",sans-serif;color:#fff}.dayBadge.rest{background:#b63c47}.dayBadge.makeup{background:#4b607d}
+</style>
+<main><header><div><small>2026.11 — 2027.11</small><h1>车道级节日主题版本日历</h1></div></header>
+<div class="toolbar"><div class="tabs" aria-label="视图选择"><button id="showTable" aria-pressed="true">版本总览</button><button id="showMonth" aria-pressed="false">按月查看</button></div>
+</div>
+<section id="overview" class="sheet scroll" aria-label="横向版本排期"><table id="matrix" aria-label="12 个版本和 13 个节日主题的横向排期"></table></section>
+<section id="monthview" class="sheet" hidden><div class="monthhead"><h2 id="monthTitle"></h2><div><button id="prev" aria-label="上个月">‹</button><select id="monthSelect" aria-label="选择自然月"></select><button id="next" aria-label="下个月">›</button></div></div><div class="week" id="week"></div><div class="days" id="days"></div></section>
+<footer class="notes"><p><b>排期</b>　按原表生效日期倒排：设计 5 个工作日 → 效果联调 10 个工作日 → 连续推送 10 个自然日 → 生效。</p>
+<p><b>休补班与错峰</b>　设计和联调跳过休息日，补班日计入。不同主题可同时设计和联调，同一阶段每天只排一个主题。<a href="https://www.dxh.gov.cn/ZWGK/zc_zwgk/ZFWJ/TZGG/202611/t20261106_2875104.shtml">放假调休安排</a></p>
+</footer>
+<section id="annual" class="annual" aria-label="年度日历节点"><h2>年度日历节点</h2><p>各月按日期排列，设计和联调按工作日排期，含官方补班日。点月份可查看逐日排期。</p><div id="cards" class="cards"></div></section></main>
+<script>
+// 每行依次为产品版本、节日、节日当天、设计输出、推送开始、生效首日、生效末日。
+const originalSchedule=[
+['11月版','感恩节','2026-11-26',null,null,null,null],
+['12月版','圣诞节','2026-12-25','2026-11-30','2026-12-11','2026-12-21','2026-12-26'],
+['春节版','春节','2027-02-06','2026-12-15','2027-01-20','2027-01-30','2027-02-11'],
+['春节版','情人节','2027-02-14','2026-12-31','2027-02-02','2027-02-12','2027-02-15'],
+['2月版','元宵节','2027-02-20','2027-01-15','2027-02-06','2027-02-16','2027-02-21'],
+['3月版','清明节','2027-04-05','2027-03-05','2027-03-21','2027-04-01','2027-04-06'],
+['4月版','劳动节','2027-05-01','2027-04-02','2027-04-17','2027-04-27','2027-05-05'],
+['5月版','端午节','2027-06-09','2027-05-10','2027-05-25','2027-06-05','2027-06-10'],
+['6月版','建军节','2027-08-01','2027-06-21','2027-07-18','2027-07-28','2027-08-02'],
+['7月版','七夕节','2027-08-08','2027-07-09','2027-07-25','2027-08-04','2027-08-09'],
+['8月版','中秋节','2027-09-15','2027-08-13','2027-09-01','2027-09-11','2027-09-16'],
+['9月版','国庆节','2027-10-01','2027-09-03','2027-09-19','2027-09-27','2027-10-07'],
+['10月版','万圣节','2027-11-01','2027-09-30','2027-10-18','2027-10-28','2027-11-02']
+];
+const offsetDay=(date,days)=>new Date(Date.parse(date)+days*86400000).toISOString().slice(0,10);
+const dayBefore=date=>offsetDay(date,-1);
+const isWeekend=date=>[0,6].includes(new Date(date).getUTCDay());
+// 国办发明电〔2026〕10号：大陆统一放假、调休日期。
+const holidayDates=new Map();
+for(const [name,first,last] of [
+ ['元旦','2027-01-01','2027-01-03'],['春节','2027-02-05','2027-02-13'],
+ ['清明节','2027-04-03','2027-04-05'],['劳动节','2027-05-01','2027-05-05'],
+ ['端午节','2027-06-09','2027-06-09'],['中秋节','2027-09-15','2027-09-15'],
+ ['国庆节','2027-10-01','2027-10-07']
+]){
+ for(let d=first;d<=last;d=offsetDay(d,1))holidayDates.set(d,name);
+}
+const makeupDates=new Set(['2027-01-31','2027-02-14','2027-05-08','2027-09-26','2027-10-09']);
+const designDayOff=date=>holidayDates.has(date)||(isWeekend(date)&&!makeupDates.has(date));
+function workdaysBefore(date,count){
+ for(let n=0;n<count;n++){
+  do{date=dayBefore(date)}while(designDayOff(date));
+ }
+ return date;
+}
+// 生效 → 独占推送 → 独占联调 → 独占设计；不同工种可同时工作。
+const schedule=originalSchedule.map(row=>row.slice());
+const pushEnds=new Map();
+const integrationPeriods=new Map();
+const designStarts=new Map();
+let nextPushStart=null;
+let nextIntegrationStart=null;
+let nextDesignStart=null;
+for(let i=schedule.length-1;i>=0;i--){
+ const row=schedule[i];
+ const [,name,,,,live]=row;
+ if(!live)continue;
+ const pushLimit=nextPushStart&&nextPushStart<live?nextPushStart:live;
+ const push=offsetDay(pushLimit,-10);
+ const integrationLimit=nextIntegrationStart&&nextIntegrationStart<push?nextIntegrationStart:push;
+ const last=workdaysBefore(integrationLimit,1);
+ const first=workdaysBefore(integrationLimit,10);
+ const designLimit=nextDesignStart&&nextDesignStart<first?nextDesignStart:first;
+ const output=workdaysBefore(designLimit,1);
+ // 输出日是第 5 个设计工作日，再向前取 4 个工作日。
+ const kickoff=workdaysBefore(output,4);
+ row[3]=output;
+ row[4]=push;
+ pushEnds.set(name,dayBefore(pushLimit));
+ integrationPeriods.set(name,{first,last});
+ designStarts.set(name,kickoff);
+ nextPushStart=push;
+ nextIntegrationStart=first;
+ nextDesignStart=kickoff;
+}
+const byId=id=>document.getElementById(id);
+const monthStart=i=>new Date(Date.UTC(2026,10+i,1));
+const months=Array.from({length:13},(_,i)=>monthStart(i).toISOString().slice(0,7));
+const short=date=>date.slice(5).replace('-','/');
+const missing='<span class="missing" aria-label="未提供">/</span>';
+const mutedVersion=version=>version==='11月版'?' mutedTheme':'';
+const display=date=>date?short(date):missing;
+const groups=[];
+for(const [version] of schedule){
+ const previous=groups[groups.length-1];
+ if(previous&&previous.version===version)previous.count++;
+ else groups.push({version,count:1});
+}
+function bandRow(label,cls,format){
+ return '<tr class="'+cls+'"><th scope="row">'+label+'</th>'+schedule.map(row=>'<td class="'+mutedVersion(row[0])+'">'+format(row)+'</td>').join('')+'</tr>';
+}
+function dateRange(first,last){
+ if(!first||!last)return missing;
+ return '<span class="date">'+short(first)+'</span><span class="through">至</span><span class="date">'+short(last)+'</span>';
+}
+byId('matrix').innerHTML='<colgroup><col class="rowkey">'+schedule.map(()=>'<col>').join('')+'</colgroup><thead><tr><th scope="col">产品版本</th>'+groups.map(g=>'<th class="'+mutedVersion(g.version)+'" colspan="'+g.count+'" scope="'+(g.count>1?'colgroup':'col')+'">'+g.version+'</th>').join('')+'</tr></thead><tbody>'
+ +bandRow('节日主题','themes',r=>r[1])
+ +bandRow('节日当天','festdates',r=>display(r[2]))
+ +bandRow('生效周期','periods',r=>dateRange(r[5],r[6]))
+ +bandRow('推送周期','pushdates',r=>dateRange(r[4],pushEnds.get(r[1])))
+ +bandRow('效果联调','integrationDates',r=>{
+  const p=integrationPeriods.get(r[1]);
+  return p?dateRange(p.first,p.last):missing;
+ })
+ +bandRow('设计周期','designs',r=>dateRange(designStarts.get(r[1]),r[3]))+'</tbody>';
+byId('week').innerHTML=Array.from('一二三四五六日',(w,i)=>'<span class="'+(i>=5?'weekend':'')+'">周'+w+'</span>').join('');
+const monthLabel=m=>m.slice(0,4)+' 年 '+Number(m.slice(-2))+' 月';
+byId('monthSelect').innerHTML=months.map((m,i)=>'<option value="'+i+'">'+monthLabel(m)+'</option>').join('');
+function renderMonth(index){
+ const m=months[index];
+ byId('monthTitle').textContent=monthLabel(m);
+ byId('monthSelect').value=index;
+ byId('prev').disabled=index===0;byId('next').disabled=index===12;
+ const offset=(monthStart(index).getUTCDay()+6)%7;
+ const count=(monthStart(index+1)-monthStart(index))/86400000;
+ let cells='';
+ for(let i=0;i<Math.ceil((offset+count)/7)*7;i++){
+  const n=i-offset+1;
+  if(n<1||n>count){cells+='<div class="day empty"></div>';continue}
+  const date=m+'-'+String(n).padStart(2,'0');
+  const weekend=isWeekend(date);
+  const holiday=holidayDates.get(date);
+  const makeup=makeupDates.has(date);
+  const badge=holiday?'<small class="dayBadge rest" title="'+holiday+'假期" aria-label="'+holiday+'假期">休</small>':makeup?'<small class="dayBadge makeup" title="调休补班" aria-label="调休补班">班</small>':'';
+  let events='';
+  for(const [version,name,fest,design,push,start,end] of schedule){
+   const add=(cls,title)=>{events+='<span class="event '+cls+mutedVersion(version)+'">'+title+'<small class="versionNote">'+version+'</small></span>'};
+   if(start&&date>=start&&date<=end)add('active',name+' · 生效');
+   if(date===fest)add('festival',name+' · 当天');
+   if(!designDayOff(date)){
+    const kickoff=designStarts.get(name);
+    if(date===kickoff)add('design',name+' · 设计启动');
+   if(kickoff&&date>kickoff&&date<design)add('design',name+' · 设计中');
+   if(date===design)add('design',name+' · 设计输出');
+   const period=integrationPeriods.get(name);
+   if(period&&date>=period.first&&date<=period.last)add('integration',name+' · 效果联调');
+   }
+   const pushEnd=pushEnds.get(name);
+   if(date===push){
+    add('push',name+' · 开始推送');
+   }else if(push&&date>push&&date<=pushEnd){
+    add('push',name+(date===pushEnd?' · 推送完成':' · 推送中'));
+   }
+  }
+  cells+='<div class="day'+(weekend&&!makeup?' weekend':'')+'"><span class="num">'+n+'</span>'+badge+events+'</div>';
+ }
+ byId('days').innerHTML=cells;
+}
+function toggle(monthly){
+ byId('overview').hidden=monthly;byId('monthview').hidden=!monthly;
+ byId('annual').hidden=monthly;
+ byId('showTable').setAttribute('aria-pressed',String(!monthly));byId('showMonth').setAttribute('aria-pressed',String(monthly));
+}
+byId('showMonth').onclick=()=>toggle(true);byId('showTable').onclick=()=>toggle(false);
+byId('monthSelect').onchange=e=>renderMonth(Number(e.target.value));
+byId('prev').onclick=()=>renderMonth(Number(byId('monthSelect').value)-1);byId('next').onclick=()=>renderMonth(Number(byId('monthSelect').value)+1);
+function annualCard(month,index){
+ const first=month+'-01',last=dayBefore(monthStart(index+1).toISOString().slice(0,10));
+ const entries=[];
+ for(const [version,name,fest,design,push,start,end] of schedule){
+  function add(from,to,phase,cls){
+   if(!from||!to||from>last||to<first)return;
+   const a=from<first?first:from,b=to>last?last:to;
+   const workOnly=cls==='design'||cls==='integration';
+   const spans=[];
+   for(let d=a;d<=b;d=offsetDay(d,1)){
+    if(workOnly&&designDayOff(d))continue;
+    const previous=spans[spans.length-1];
+    if(previous&&previous.last===dayBefore(d))previous.last=d;
+    else spans.push({first:d,last:d});
+   }
+   if(!spans.length)return;
+   const days=spans.map(s=>s.first===s.last?s.first.slice(-2)+' 日':s.first.slice(-2)+'–'+s.last.slice(-2)+' 日').join('<br>');
+   const fullDates=spans.map(s=>short(s.first)+(s.first===s.last?'':' 至 '+short(s.last))).join('、');
+   entries.push({a:spans[0].first,html:'<div class="entry'+mutedVersion(version)+'" title="'+version+' · '+name+' · '+fullDates+'"><time>'+days+'</time><span>'+name+'</span><span class="phase '+cls+'">'+phase+'</span></div>'});
+  }
+  const kickoff=designStarts.get(name);
+  if(kickoff){
+   add(kickoff,kickoff,'设计启动','design');
+   add(offsetDay(kickoff,1),dayBefore(design),'设计中','design');
+  }
+  add(design,design,'设计输出','design');
+  const period=integrationPeriods.get(name);
+  if(period)add(period.first,period.last,'效果联调','integration');
+  if(push)add(push,pushEnds.get(name),'推送周期','push');
+  add(start,end,'生效周期','active');
+  add(fest,fest,'节日当天','festival');
+ }
+ entries.sort((left,right)=>left.a.localeCompare(right.a));
+ return '<article class="card"><h3><button type="button" data-month="'+index+'">'+monthLabel(month)+'</button></h3>'+entries.map(e=>e.html).join('')+'</article>';
+}
+byId('cards').innerHTML=months.map(annualCard).join('');
+byId('cards').onclick=e=>{
+ const button=e.target.closest('button[data-month]');
+ if(button){renderMonth(Number(button.dataset.month));toggle(true);byId('monthTitle').scrollIntoView({block:'start'});byId('monthSelect').focus({preventScroll:true});}
+};
+renderMonth(1);
+</script></html>
